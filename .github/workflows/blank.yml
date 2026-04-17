@@ -1,0 +1,25 @@
+name: Windows RDP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Enable RDP
+      run: |
+        net user runneradmin P@ssw0rd123
+        net localgroup administrators runneradmin /add
+        Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0
+        Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+      shell: powershell
+
+    - name: Show IP
+      run: ipconfig
+      shell: cmd
+
+    - name: Keep Alive
+      run: Start-Sleep -Seconds 21600
+      shell: powershell
